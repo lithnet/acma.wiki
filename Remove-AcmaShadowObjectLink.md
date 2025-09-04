@@ -1,16 +1,26 @@
 ﻿# Remove-AcmaShadowObjectLink 
 ## Description
-Removes a shadow link from the ACMA database schema
+Removes an existing shadow object link from the ACMA database schema. This permanently deletes the shadow link configuration and stops automatic management of related shadow objects.
+
 ## Syntax
-```
-Remove-AcmaShadowObjectLink -Name <string> 
-```
-## Parameters
-### Name 
-The unique name of the shadow link
-## Examples
 ```powershell
-Remove-AcmaShadowObjectLink -Name "adminAccountLink" 
+Remove-AcmaShadowObjectLink -Name <string>
 ```
 
+## Parameters
+### Name (String)
+The unique name of the shadow link to remove
+- Required: Yes
+- Position: Named
+- Pipeline input: No
+- Accepts: String representing the shadow link name
+
+## Return Type
+This cmdlet does not return any objects
+
+## Examples
+### Remove a shadow link
+```powershell
+Remove-AcmaShadowObjectLink -Name "adminAccountLink"
+```
 

@@ -1,51 +1,136 @@
-﻿# Rule groups
-Rule groups are used to perform evaluation of multiple rules or other rule groups. Rule groups are hierarchical and evaluated from the top-down.
+﻿# Rule Groups
+Rule groups provide logical organization and evaluation control for multiple rules within ACMA. They enable complex conditional logic by combining individual rules using different success criteria.
 
-A group has a success criteria that defines how the group considers itself to have successfully passed evaluation.
+## Purpose and Structure
+Rule groups are hierarchical structures that:
+- **Combine multiple rules**: Group related rules for logical evaluation
+- **Enable complex logic**: Implement AND, OR, XOR, and NOT logic patterns
+- **Provide organization**: Structure rules for better maintainability
+- **Support nesting**: Allow groups within groups for sophisticated conditions
 
-### "Any" groups
-A group with a success criteria of 'any' passes when any of its child rules or rule groups passes
-### "All" groups
-A group with a success criteria of 'all' passes only when all of its child rules and rule groups passes
-### "One" groups
-A group with a success criteria of 'one' passes only when one, and only one of its child rules or rule groups passes. If more than one child objects passes, or none of them pass, the group fails evaluation.
-### "None" groups
-A group with a success criteria of 'none' passes only when none of its child rules or rule groups passes.
+## Success Criteria Types
 
-It is important to note that a group's success criteria only applies to its immediate child objects. Consider the following scenario
+### "Any" Groups (OR Logic)
+A group with **"Any"** success criteria passes when **at least one** of its child rules or rule groups passes.
+
+**Use cases:**
+- Alternative conditions (email address OR employee ID must be present)
+- Fallback scenarios (primary method OR secondary method)
+- Multiple valid options
+
+**Example:**
+```
+Contact Information Group (Any)
+├── Email Address Present Rule
+├── Phone Number Present Rule
+└── Mailing Address Present Rule
+```
+*Passes if the person has any form of contact information*
+
+### "All" Groups (AND Logic)
+A group with **"All"** success criteria passes only when **all** of its child rules and rule groups pass.
+
+**Use cases:**
+- Required combinations (both first name AND last name required)
+- Security conditions (authentication AND authorization)
+- Complete validation sets
+
+**Example:**
+```
+Account Creation Group (All)
+├── Username Available Rule
+├── Valid Email Format Rule
+└── Department Authorization Rule
+```
+*Passes only when all account creation requirements are met*
+
+### "One" Groups (XOR Logic)
+A group with **"One"** success criteria passes only when **exactly one** of its child rules or rule groups passes.
+
+**Use cases:**
+- Mutually exclusive conditions (employee OR contractor, not both)
+- Single selection validation
+- Conflict detection
+
+**Example:**
+```
+Employment Type Group (One)
+├── Employee Status Rule
+├── Contractor Status Rule
+└── Intern Status Rule
+```
+*Passes only when exactly one employment type is active*
+
+### "None" Groups (NOT Logic)
+A group with **"None"** success criteria passes only when **none** of its child rules or rule groups pass.
+
+**Use cases:**
+- Exclusion conditions (not in blocked departments)
+- Negative validation (no conflicting attributes)
+- Exception handling
+
+**Example:**
+```
+Account Restrictions Group (None)
+├── Suspended Account Rule
+├── Expired Account Rule
+└── Disabled Account Rule
+```
+*Passes only when the account has no restrictions*
+
+## Hierarchical Evaluation
+
+### Evaluation Scope
+A group's success criteria applies only to its **immediate child objects**:
 
 ```
-Group 1 (All)
-
-- Rule 1
-- Rule 2
-- Group 2 (Any)
-- - Rule 3
-- - Rule 4
-
+Main Group (All)
+├── Rule 1                    ← Direct child
+├── Rule 2                    ← Direct child  
+└── Sub Group (Any)           ← Direct child
+    ├── Rule 3                ← Child of Sub Group
+    └── Rule 4                ← Child of Sub Group
 ```
 
-If in the scenario above, rules 1, 2, and 3 pass, but 4 does not, group 1 will still evaluate as successful, as group 2 had an _any_ condition, and one of its rules did succeed.
+### Evaluation Example
+In the above structure:
+- **If Rules 1, 2, and 3 pass (Rule 4 fails)**: Main Group succeeds
+  - Rule 1: ✓ Pass
+  - Rule 2: ✓ Pass  
+  - Sub Group: ✓ Pass (because Rule 3 passed and it's an "Any" group)
+  - Main Group: ✓ Pass (all direct children passed)
 
-If only rule 1 and 2 passed, then group 1 would have failed, as group 2 did not pass its own evaluation criteria.
+- **If only Rules 1 and 2 pass**: Main Group fails
+  - Rule 1: ✓ Pass
+  - Rule 2: ✓ Pass
+  - Sub Group: ✗ Fail (neither Rule 3 nor 4 passed)
+  - Main Group: ✗ Fail (Sub Group didn't pass)
 
-## Shortcut evaluation
-ACMA uses shortcut evaluation, and may not evaluate every rule in the chain if it knows the group is going to pass or fail. Consider the following scenario.
+## Performance Optimization
 
+### Shortcut Evaluation
+ACMA uses shortcut evaluation to improve performance by stopping evaluation when the outcome is determined:
+
+#### "All" Group Shortcut
 ```
-Group 1 (All)
- - Rule 1
- - Rule 2
+Security Group (All)
+├── First Rule
+└── Second Rule
 ```
+- If First Rule fails → Stop evaluation, group fails
+- Second Rule is never evaluated (saves processing time)
 
-If rule 1 fails, processing stops and group 1 reports that it failed evaluation. Rule 2 is never evaluated, as regardless of its outcome, the group has already failed its own criteria for success.
-
-Another example is with an _any_ group
+#### "Any" Group Shortcut  
 ```
-Group 1 (Any)
- - Rule 1
- - Rule 2
+Validation Group (Any)
+├── Primary Validation Rule
+└── Secondary Validation Rule
 ```
+- If Primary Validation Rule passes → Stop evaluation, group passes
+- Secondary Validation Rule is never evaluated
 
-If rule 1 succeeds, rule 2 never gets evaluated, because the group has already met the conditions required for it to be successful.
-
+### Best Practices for Performance
+- **Order rules strategically**: Place most likely to fail/pass rules first
+- **Group efficiently**: Use shortcut evaluation to minimize processing
+- **Avoid deep nesting**: Excessive hierarchy can impact performance
+- **Test with realistic data**: Verify performance with production-like scenarios

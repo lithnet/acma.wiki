@@ -1,32 +1,94 @@
-﻿# Constructor groups
-Attribute constructor groups provide two main functions and are an important design consideration for planning your business rules.
+﻿# Constructor Groups
+Constructor groups provide organization and conditional execution control for attribute constructors. They are an important design consideration for planning efficient business rule implementation.
 
-## Constructor groups without execution conditions
-Constructor groups without any execution conditions of their own provide a way to group related constructors together to make the UI easier to navigate. The group simply exists as a mechanism to hide and show constructors in the UI, and does not plat a part in the logical execution of constructors within them.
+## Purpose and Functions
+Constructor groups serve two main functions:
 
-## Constructor groups with execution conditions
-Constructor groups with execution conditions prevent any constructors within the group from executing unless the group's conditions are met first. These constructors are very useful for allowing certain constructors to execute when a related set of conditions must be met.
+### 1. Organizational Structure
+- **UI navigation**: Group related constructors for easier management in the ACMA editor
+- **Logical grouping**: Organize constructors by functional area or business purpose
+- **Visual clarity**: Improve readability and maintainability of complex configurations
 
-Consider the following example:
+### 2. Conditional Execution Control
+- **Performance optimization**: Prevent unnecessary constructor evaluation
+- **Business logic**: Implement complex conditional workflows
+- **Resource management**: Reduce processing overhead in large environments
+
+## Constructor Groups Without Execution Conditions
+Groups without execution conditions function purely as organizational containers:
+
+- **UI organization**: Provide collapsible sections in the ACMA editor
+- **No execution impact**: Do not affect constructor logic or performance
+- **Navigation aid**: Help administrators locate and manage related constructors
+
+## Constructor Groups With Execution Conditions
+Groups with execution conditions provide powerful control over constructor execution:
+
+### Execution Logic
+- **Prerequisite evaluation**: Group conditions must pass before child constructors are evaluated
+- **Cascading conditions**: Individual constructors still evaluate their own conditions
+- **Performance benefit**: Bypasses entire groups when conditions aren't met
+
+### Example Configuration
 ```
-ConstructorGroup1
-
-- Execution Conditions
-- On object add
-
- - AttributeConstructor1
-   * Execution Conditions
-   ** AttributeChangeRule
- - AttributeConstructor2
+Personnel Changes Group
+├── Execution Conditions
+│   └── Object Change Rule: On object add OR update
+├── Email Constructor
+│   └── Execution Conditions
+│       └── Attribute Change Rule: firstName or lastName changed
+└── Display Name Constructor
+    └── Execution Conditions
+        └── Attribute Presence Rule: firstName and lastName present
 ```
 
-This very simple example shows a constructor group with a single [[object change rule]] for an object add. The constructors within the group would only be evaluated for execution if the object change type is 'add'. Of course those constructors can have their own execution conditions on them that will be evaluated independently, but the group's conditions save processing time by bypassing the entire group for object updates and deletes.
+In this example:
+- The group only processes during add or update operations
+- Individual constructors have additional specific conditions
+- Updates that don't involve personnel changes bypass the entire group
 
-In very large environments with many rules, the use of execution conditions on groups and constructors is extremely important in ensuring ACMA can perform the class construction as efficiently as possible. Careful consideration, planning, and testing needs to go into the design of constructor groups and their execution conditions.
+## Execution Modes
 
-## Execution mode
-By default, constructors trigger the execution of all child objects within it if its own execution conditions are met. Groups however can be set to _exit after first execution_. When set to this mode, once one of its child object passes its own conditions and executes, the group will stop processing, and not execute the remaining children in the group. This is commonly used when you have multiple constructors that set different values for the same attribute under different conditions. 
+### Default Mode (Execute All)
+- **Standard behavior**: All child constructors with met conditions execute
+- **Complete processing**: Ensures all applicable constructors run
+- **Use case**: When multiple constructors can execute simultaneously
 
-## Disabling a constructor group
-If a constructor group is disabled, it will never execute the child objects within it. This can be useful for testing and diagnostic purposes.
+### Exit After First Execution Mode
+- **Early termination**: Stops processing after first successful constructor execution
+- **Conflict resolution**: Prevents multiple constructors from modifying the same attribute
+- **Use case**: Multiple constructors setting different values for the same attribute under different conditions
+
+**Example scenario:**
+```
+Email Address Group (Exit after first execution)
+├── Primary Email Constructor (if preferredEmail is present)
+├── Standard Email Constructor (if firstName and lastName present)
+└── Fallback Email Constructor (if employeeID present)
+```
+
+## Performance Considerations
+
+### Best Practices
+- **Strategic grouping**: Use execution conditions on groups to eliminate unnecessary processing
+- **Condition hierarchy**: Place broader conditions at the group level, specific conditions on constructors
+- **Testing importance**: Thoroughly test group and constructor interactions
+
+### Large Environment Optimization
+- **Critical for scale**: Essential in environments with many objects and complex rules
+- **Processing efficiency**: Well-designed groups significantly improve export performance
+- **Resource management**: Reduces CPU and memory usage during synchronization
+
+## Disabling Constructor Groups
+Groups can be disabled for administrative purposes:
+
+- **Testing scenarios**: Temporarily disable functionality for troubleshooting
+- **Maintenance mode**: Prevent certain operations during system maintenance
+- **Diagnostic purposes**: Isolate issues by selectively disabling groups
+- **Phased deployment**: Gradually enable functionality in production environments
+
+### Important Notes
+- **Complete bypass**: Disabled groups never execute, regardless of conditions
+- **Child impact**: All child constructors are effectively disabled
+- **No cascading**: Disabling a group doesn't affect other groups or constructors
 

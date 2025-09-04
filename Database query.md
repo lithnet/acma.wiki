@@ -1,82 +1,174 @@
-﻿# Database queries
-ACMA provides the ability to search for objects in the database. These queries are used in the [[reference lookup constructor]], [[exit events]], [[undelete parameters | class constructors#undeleteparameters]], and [[pre-operation events]].
+﻿# Database Queries
+ACMA provides powerful database search capabilities to locate objects based on complex criteria. Database queries are essential components used throughout ACMA's functionality, enabling dynamic object relationships and conditional processing.
 
-## Query groups
-All query structures start with a top-level query group. A query group allows you to set the type of operator to apply in order to find the objects in the database.
+## Query Usage in ACMA
 
-|  Operator  |  Description  |
-| --- | --- |
-| Any | Any of the conditions in the group must be satisfied for a match to be made |
-| All | All of the conditions in the group must be satisfied for a match to be made |
-| One | Only one of the conditions in the group can be satisfied for a match to be made |
-| None | None of the conditions in a group can be satisfied for a match to be made |
+Database queries are utilized in several key areas:
 
-Query groups can contain nested query groups, whose operators are considered independently from the parent group.
+| Component | Purpose | Use Case Examples |
+|-----------|---------|-------------------|
+| [[Reference Lookup Constructor]] | Retrieve attribute values from related objects | Get manager's department, lookup organizational details |
+| [[Exit Events]] | Find target objects for event notifications | Send events to all users in a department |
+| [[Class Constructors]] (Undelete Parameters) | Locate existing deleted objects for restoration | Find previously deleted user accounts |
+| [[Pre-operation Events]] | Identify objects for pre-processing logic | Validate references before operations |
 
-## Value queries
-A value query specifies exactly what type of comparison to perform on the target attribute. It is important to note that the value query is executed on the database directly. When an object is being exported, it's attribute changes exist in memory, and not in the database. Only once the export operation is completed are the changes written to the database. Searches against attributes on an object that has not yet been committed may not return the correct results.
-### Parameters
+## Query Structure and Logic
 
-|  Parameter  |  Description  |
-| --- | --- |
-| Search attribute | The attribute search against in the database |
-| Operator | The type of comparison to perform. See the _value query operator_ section below for more details |
-| Value | A standard [[ACMA DL | acma declarative language]] declaration |
-| Transforms | The transforms to apply to the result of the value declaration |
+### Query Groups
+All database queries begin with a top-level query group that defines the logical operator for combining conditions:
 
-### Operators
-#### All data types
+| Operator | Logic | Description | Use Case |
+|----------|-------|-------------|----------|
+| **Any** | OR | Any condition must be satisfied | Find users in IT OR Finance departments |
+| **All** | AND | All conditions must be satisfied | Find active users AND in Sales department |
+| **One** | XOR | Exactly one condition satisfied | Find users who are either employees OR contractors (not both) |
+| **None** | NOT | No conditions can be satisfied | Find users NOT in restricted departments |
 
-- Is present
-- Is not present
+### Hierarchical Queries
+Query groups support nesting for complex logic:
 
-#### String
+```
+Main Group (All)
+├── User Active = True                    ← Must be active
+├── Department Group (Any)                ← AND in one of these departments:
+│   ├── Department = "IT"                 
+│   └── Department = "Finance"
+└── Exclusion Group (None)                ← AND not in any of these:
+    ├── Status = "Suspended"
+    └── Status = "Terminated"
+```
 
-- Equals
-- Does not equal
-- Contains
-- Does not contain
-- Starts with
-- Ends with
+## Value Queries
 
-#### Boolean
+Value queries define specific comparison operations on object attributes, executing directly against the database for optimal performance.
 
-- Equals
-- Does not equal
+### Important Timing Considerations
+- **Database state**: Queries execute against committed database state
+- **In-memory changes**: Uncommitted attribute changes exist only in memory
+- **Search accuracy**: Searches against unsaved objects may return incorrect results
+- **Best practice**: Ensure objects are saved before query-dependent operations
 
-#### Reference
+### Query Parameters
 
-- Equals
-- Does not equal
-- Is present
-- Is not present
+| Parameter | Description | Examples |
+|-----------|-------------|----------|
+| **Search Attribute** | Target attribute for comparison | `firstName`, `department`, `employeeNumber` |
+| **Operator** | Comparison type (see operators below) | `Equals`, `Contains`, `Is greater than` |
+| **Value** | [[ACMA declarative language]] expression | `{firstName}`, `"IT"`, `{constant:minAge}` |
+| **Transforms** | Data transformations applied to value | `ToUpper`, `Trim`, `Left:3` |
 
-#### Integer
+### Supported Operators by Data Type
 
-- Equals
-- Does not equal
-- Is greater than
-- Is greater than or equal to
-- Is less than
-- Is less than or equal to
-- Is present
-- Is not present
+#### Universal Operators (All Types)
+- **Is present** - Attribute has any value
+- **Is not present** - Attribute is null or empty
 
-#### DateTime
+#### String Operations
+- **Equals** / **Does not equal** - Exact match comparison
+- **Contains** / **Does not contain** - Substring search
+- **Starts with** - Prefix matching  
+- **Ends with** - Suffix matching
 
-- Equals
-- Does not equal
-- Is greater than
-- Is greater than or equal to
-- Is less than
-- Is less than or equal to
-- Is present
-- Is not present
+**Example**: Find users whose last name starts with "Sm"
+```
+Search Attribute: sn
+Operator: Starts with
+Value: "Sm"
+```
 
-### Indexing
-It is important to consider your attribute indexing strategy when designing searches. A frequently performed search on an unindexed attribute will result in slow searches and possible undesirable export performance. However having a large number of indexed attributes can slow down writes to the database. Please see the [[indexing | attributes#indexing]] section of the attributes page for more information.
-### Object classes
-As query objects are not constrained to a specific object class, the drop down list for the target attribute will always include all attributes. It is up to the user to ensure that the attribute they are searching for exists on the class of object being searched. If the attribute doesn't exist on an object class, an error will not be thrown, but search results may be incorrect. 
+#### Boolean Operations
+- **Equals** / **Does not equal** - True/false comparison
 
-It is advisable to include a value query for the _objectClass_ attribute in your query group to constrain the search to just the object class you are interested in.
+**Example**: Find active accounts
+```
+Search Attribute: isActive
+Operator: Equals
+Value: true
+```
+
+#### Reference Operations
+- **Equals** / **Does not equal** - Object reference comparison
+- **Is present** / **Is not present** - Reference existence check
+
+**Example**: Find users managed by specific person
+```
+Search Attribute: manager
+Operator: Equals
+Value: {objectId:12345}
+```
+
+#### Numeric Operations (Integer/DateTime)
+- **Equals** / **Does not equal** - Exact value match
+- **Is greater than** / **Is greater than or equal to** - Range comparison (upper)
+- **Is less than** / **Is less than or equal to** - Range comparison (lower)
+- **Is present** / **Is not present** - Value existence check
+
+**Example**: Find users hired in the last year
+```
+Search Attribute: hireDate
+Operator: Is greater than
+Value: {dateTime:addDays({dateTime:now},-365)}
+```
+
+## Performance and Optimization
+
+### Indexing Strategy
+Proper indexing is crucial for query performance:
+
+- **Frequent searches**: Index attributes used in common queries
+- **Performance impact**: Unindexed searches cause full table scans
+- **Write performance**: Excessive indexing slows database writes
+- **Balance**: Strategic indexing based on query patterns
+
+**Recommendation**: Review the [[attributes indexing section|Attributes]] for detailed indexing guidance.
+
+### Query Design Best Practices
+
+#### Object Class Constraints
+- **Issue**: Queries aren't automatically constrained by object class
+- **Risk**: Searching for attributes that don't exist on all object types
+- **Solution**: Always include object class filters
+
+**Example**: Constrain search to person objects
+```
+Query Group (All)
+├── objectClass = "person"
+└── department = "IT"
+```
+
+#### Efficient Query Structure
+- **Specific first**: Place most selective conditions early
+- **Index utilization**: Leverage indexed attributes in primary conditions
+- **Minimize scope**: Use object class constraints to reduce search space
+- **Test performance**: Validate query speed with production-like data volumes
+
+### Common Query Patterns
+
+#### Find Users by Department
+```
+Query Group (All)
+├── objectClass = "person"
+└── orgUnitdisplayName = "IT"
+```
+
+#### Find Users Without Manager
+```
+Query Group (All)
+├── objectClass = "person"
+└── manager is not present
+```
+
+#### Complex Organizational Query
+```
+Query Group (All)
+├── objectClass = "person"
+├── isActive = true
+├── Department Group (Any)
+│   ├── department = "IT"
+│   ├── department = "Finance"
+│   └── department = "HR"
+└── Exclusion Group (None)
+    ├── employeeType = "Contractor"
+    └── status = "Terminated"
+```
 

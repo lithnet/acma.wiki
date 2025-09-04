@@ -1,13 +1,76 @@
-﻿# Internal exit events
-Internal exit events provide a way for one ACMA object to send an event to another. A class constructor generates internal exit events when it has completed processing an object export. The internal exit event defines recipients that should receive the event.
-As with all events, the [[execution conditions | rules]] must be met for the event to be raised.
-## Parameters
-### Event name
-All events must have a unique name that is used by an [[event rule]] to trigger an action
-### Event is disabled
-Events can be disabled to prevent them from being raised and sent to other objects
-### Referenced recipients
-Events can be sent to one or recipients that are relative to the object being processed by the class constructor. Simply select the reference attributes containing the event recipients.
-### Recipient queries
-When an event needs to be sent to an object that is not referenced by the object being processed, a standard [[database query]] can be used to find relevant recipients. 
+﻿# Internal Exit Events
+Internal exit events enable one ACMA object to send events to other objects within the database, creating powerful cascading workflows and inter-object communication. These events execute after an object's export processing completes, allowing the final object state to trigger actions on related objects.
 
+## Purpose and Functionality
+Internal exit events serve as the foundation for complex business workflows by:
+- **Triggering cascading updates**: Changes to one object automatically update related objects
+- **Maintaining data consistency**: Ensure referential integrity across object relationships  
+- **Implementing notifications**: Inform relevant objects about state changes
+- **Enabling complex workflows**: Chain multiple operations across different object types
+
+## Event Execution Flow
+1. **Object export completes**: All attribute constructors finish processing
+2. **Event condition evaluation**: [Execution conditions](Rules) are tested against final object state
+3. **Recipient identification**: Target objects are identified via references or queries
+4. **Event delivery**: Named events are sent to recipient objects
+5. **Event processing**: Recipients process events through [event rules](Event rule)
+
+## Configuration Parameters
+
+### Basic Event Settings
+
+#### Event Name
+- **Purpose**: Unique identifier used by [event rules](Event rule) to trigger actions
+- **Scope**: Must be unique across the ACMA configuration
+- **Format**: Descriptive names like `UserDepartmentChanged` or `ManagerAssigned`
+- **Best practice**: Use consistent naming conventions for easier management
+
+#### Event Status
+- **Enabled**: Event will be evaluated and sent when conditions are met
+- **Disabled**: Event is completely bypassed (useful for testing and maintenance)
+- **Use cases**: Temporary disabling during maintenance, phased rollouts, troubleshooting
+
+### Recipient Configuration
+
+#### Referenced Recipients
+Send events to objects directly referenced by the triggering object:
+
+**Configuration**:
+- **Reference attributes**: Select attributes containing target object references
+- **Multiple recipients**: Support for multi-valued reference attributes
+**Example Scenarios**:
+```
+Manager notification:
+- Reference attribute: manager
+- Event: "DirectReportUpdated"
+- Use case: Notify manager when employee details change
+
+Department updates:
+- Reference attribute: orgUnit  
+- Event: "MemberUpdated"
+- Use case: Update department statistics when membership changes
+
+Peer notifications:
+- Reference attribute: teammates
+- Event: "TeamMemberModified"  
+- Use case: Notify team members of colleague changes
+```
+
+#### Recipient Queries
+Use [database queries](Database query) to find recipients that aren't directly referenced:
+
+**Configuration**:
+- **Query structure**: Standard ACMA database query format
+- **Dynamic criteria**: Use triggering object attributes in query conditions
+- **Flexible targeting**: Find recipients based on complex business logic
+
+**Example Scenarios**:
+```
+Department-wide notifications:
+Query: Find all objects where orgUnit.displayName = {orgUnit.displayName}
+Event: "DepartmentUpdate"
+
+Location-based updates:
+Query: Find all objects where location = {location} AND status = "Active"
+Event: "LocationUpdate"  
+```

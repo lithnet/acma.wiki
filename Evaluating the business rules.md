@@ -1,175 +1,288 @@
-﻿# Evaluating the business rules
-After completing the [[setup process | Setting up the lab environment]], you can perform the following tests to validate that the business rules have been executed correctly.
-#### Rule 1: If a user has a first name and surname, then an accountName must be generated in the format of FNNNxxxx, where F is the first letter of the first name, NNN is the first three letters of the surname, and xxxx is a number used to make the username unique.
-Execute the following command to ensure person1 has a username that meets the specified rules
+﻿# Evaluating the Business Rules
+After completing the [lab setup process](Setting up the lab environment), you can perform the following validation tests to ensure all business rules are functioning correctly. These tests demonstrate ACMA's automation capabilities across different scenarios.
+
+## Prerequisites
+- Complete lab environment setup
+- Sample data objects created
+- PowerShell session with ACMA connection active
+
+## Business Rule Validation Tests
+
+### Rule 1: First Name + Surname Account Generation
+**Rule**: If a user has a first name and surname, generate accountName in format `FNNNxxxx`
+- `F` = First letter of first name
+- `NNN` = First three letters of surname  
+- `xxxx` = Unique number
+
+**Test Command:**
 ```powershell
-$person1.Attributes["accountName"]
+$person1.accountName
 ```
 
-Expected result
+**Expected Result:**
 ```
 JSmi0001
 ```
-#### Rule 2: If a user has only a surname, then an accountName must be generated in the format NNNNxxxx, where N is the first 4 letters of the surname, and xxxx is a number used to make the username unique.
-Execute the following command to ensure person4 has a username that meets the specified rules
+*John Smith → J + Smi + 0001*
+
+---
+
+### Rule 2: Surname-Only Account Generation  
+**Rule**: If user has only surname, generate accountName in format `NNNNxxxx`
+- `NNNN` = First four letters of surname
+- `xxxx` = Unique number
+
+**Test Command:**
 ```powershell
-$person4.Attributes["accountName"]
+$person4.accountName
 ```
 
-Expected result
+**Expected Result:**
 ```
 Stew0001
 ```
-#### Rule 3: All users must be assigned a unique unix UID, starting from the value 20000 and incrementing each time it is issued
-Execute the following command to ensure that all users have a unique unix UID
+*Stewart → Stew + 0001*
+
+---
+
+### Rule 3: Sequential Unix UID Assignment
+**Rule**: All users receive unique Unix UID starting from 20000, incrementing by 1
+
+**Test Command:**
 ```powershell
-$person1.Attributes["unixUid"]
-$person2.Attributes["unixUid"]
-$person3.Attributes["unixUid"]
-$person4.Attributes["unixUid"]
+Write-Host "Person 1 UID: $($person1.unixUid)"
+Write-Host "Person 2 UID: $($person2.unixUid)" 
+Write-Host "Person 3 UID: $($person3.unixUid)"
+Write-Host "Person 4 UID: $($person4.unixUid)"
+Write-Host "Person 5 UID: $($person5.unixUid)"
 ```
 
-Expected result
+**Expected Result:**
 ```
-20000
-20001
-20002
-20003
+Person 1 UID: 20000
+Person 2 UID: 20001
+Person 3 UID: 20002
+Person 4 UID: 20003
+Person 5 UID: 20004
 ```
-#### Rule 4: Each user must have an email address in the format of firstName.surname@acma-demo.com, or surname@acma-demo.com if the user has no first name
-Execute the following command to ensure that person 1 has a mail address of firstname.surname@acma-demo.com and person 4 has an email address of surname@acma-demo.com
+
+---
+
+### Rule 4: Standard Email Format Generation
+**Rule**: Generate email as `firstname.surname@acma-demo.com` or `surname@acma-demo.com` if no first name
+
+**Test Command:**
 ```powershell
-$person1.Attributes["mail"]
-$person4.Attributes["mail"]
+Write-Host "John Smith email: $($person1.mail)"
+Write-Host "Stewart email: $($person4.mail)"
 ```
 
-Expected result
+**Expected Result:**
 ```
-John.Smith@acma-demo.com
-Stewart@acma-demo.com
+John Smith email: John.Smith@acma-demo.com
+Stewart email: Stewart@acma-demo.com
 ```
-#### Rule 5: If the email address already exists, the format firstname.middlename.surname@acma-demo.com should be used, provided a middle name is present.
+
+---
+
+### Rule 5: Email Conflict Resolution with Middle Name
+**Rule**: Use `firstname.middlename.surname@acma-demo.com` when standard format conflicts exist
+
+**Test Command:**
 ```powershell
-$person3.Attributes["mail"]
+Write-Host "William John Keys email: $($person3.mail)"
 ```
 
-Expected result
+**Expected Result:**
 ```
-William.John.Keys@acma-demo.com
+William John Keys email: William.John.Keys@acma-demo.com
 ```
-#### Rule 6: If that email address already exists or the user has no middle name, then a number can be appended to the name to make it unique.
+*Uses middle name because William.Keys@acma-demo.com already exists*
+
+---
+
+### Rule 6: Email Uniqueness with Numeric Suffix
+**Rule**: Append numbers when all name combinations are exhausted
+
+**Test Command:**
 ```powershell
-$person5.Attributes["mail"]
+Write-Host "Second William Keys email: $($person5.mail)"
 ```
 
-Expected result
+**Expected Result:**
 ```
-William.Keys1@acma-demo.com
+Second William Keys email: William.Keys1@acma-demo.com
 ```
-#### Rule 7: All users in the IT department must be automatically issued with an admin account alongside their normal user account
-John Smith is the only user in the IT department, so we can validate he has an account by checking the hasAdminAccount attribute
+
+---
+
+### Rule 7: Automatic IT Admin Account Provisioning
+**Rule**: IT department users automatically receive admin accounts
+
+**Test Command:**
 ```powershell
-$person1.Attributes["hasAdminAccount"];
+Write-Host "John Smith has admin account: $($person1.hasAdminAccount)"
+Write-Host "William Keys (Sales) has admin account: $($person2.hasAdminAccount)"
 ```
 
-Expected result
+**Expected Result:**
 ```
-True
+John Smith has admin account: True
+William Keys (Sales) has admin account: False
 ```
-#### Rule 8: A user's admin account must have the same `employeeNumber` and name attributes as the user
-We can get the admin account object and see its properties
+
+---
+
+### Rule 8: Admin Account Attribute Inheritance
+**Rule**: Admin accounts inherit `employeeNumber` and name attributes from parent user
+
+**Test Command:**
 ```powershell
-$adminAccount = $person1.Attributes["adminAccount"][[0]];
-$adminAccount.ToString();
+$adminAccount = $person1.adminAccount[0]
+Write-Host "Admin account details:"
+Write-Host "  Employee Number: $($adminAccount.employeeNumber)"
+Write-Host "  First Name: $($adminAccount.firstName)"
+Write-Host "  Surname: $($adminAccount.sn)"
 ```
 
-Expected result
+**Expected Result:**
 ```
-Object class: shadowAdminAccount
-Deleted: No
-Shadow link: adminAccount
-Inherited update: No
-employeeNumber: 1000
-firstName: John
-sn: Smith
+Admin account details:
+  Employee Number: 1000
+  First Name: John
+  Surname: Smith
 ```
-#### Rule 9: A user's admin account must be the user's `accountName`, prefixed with `a-`
+
+---
+
+### Rule 9: Admin Account Naming Convention
+**Rule**: Admin account name = `a-` + user account name
+
+**Test Command:**
 ```powershell
-$person1.Attributes["accountName"];
-$adminAccount.Attributes["accountName"];
+Write-Host "User account: $($person1.accountName)"
+Write-Host "Admin account: $($adminAccount.accountName)"
 ```
 
-Expected result
+**Expected Result:**
 ```
-Jsmi0001
-a-Jsmi0001
+User account: JSmi0001
+Admin account: a-JSmi0001
 ```
-#### Rule 10: Each user must have home folder created for them at the location `%temp%\accountName`
+
+---
+
+### Rule 10: Home Folder Creation
+**Rule**: Create home folders at `%temp%\acmausers\accountName`
+
+**Test Command:**
 ```powershell
-Get-ChildItem $env:TEMP\acmausers | fl Name
+Write-Host "Home folders created:"
+Get-ChildItem "$env:TEMP\acmausers" | ForEach-Object { Write-Host "  $($_.Name)" }
 ```
 
-Expected result
+**Expected Result:**
 ```
-Name : JSmi0001
-Name : Stew0001
-Name : WKey0001
-Name : WKey0002
-Name : WKey0003
+Home folders created:
+  JSmi0001
+  Stew0001
+  WKey0001
+  WKey0002
+  WKey0003
 ```
-#### Rule 11: If the user's accountName changes, the home folder needs to be renamed
+
+---
+
+### Rule 11: Home Folder Renaming on Account Change
+**Rule**: Rename home folder when account name changes
+
+**Test Command:**
 ```powershell
-$person2.Attributes["accountName"] = "Will0001";
-$person2.Commit();
-$person2.Attributes["homeFolderPath"];
-Get-ChildItem $env:TEMP\acmausers | fl Name
+# Change account name
+$person2.accountName = "Will0001"
+Save-AcmaObject $person2
+
+Write-Host "Updated home folder path: $($person2.homeFolderPath)"
+Write-Host "Current home folders:"
+Get-ChildItem "$env:TEMP\acmausers" | ForEach-Object { Write-Host "  $($_.Name)" }
 ```
 
-Expected result
+**Expected Result:**
 ```
-%temp%\acmausers\Will0001
+Updated home folder path: %temp%\acmausers\Will0001
+Current home folders:
+  JSmi0001
+  Stew0001
+  Will0001
+  WKey0002
+  WKey0003
+```
 
-Name : JSmi0001
-Name : Stew0001
-Name : Will0001
-Name : WKey0002
-Name : WKey0003
-```
-#### Rule 12: If the user is deleted, the home folder needs to be deleted
+---
+
+### Rule 12: Home Folder Cleanup on Deletion
+**Rule**: Delete home folder when user is deleted
+
+**Test Command:**
 ```powershell
 Remove-AcmaObject $person5
-Get-ChildItem $env:TEMP\acmausers | fl Name
+Write-Host "Home folders after deletion:"
+Get-ChildItem "$env:TEMP\acmausers" | ForEach-Object { Write-Host "  $($_.Name)" }
 ```
 
-Expected result
+**Expected Result:**
 ```
-Name : JSmi0001
-Name : Stew0001
-Name : Will0001
-Name : WKey0002
+Home folders after deletion:
+  JSmi0001
+  Stew0001
+  Will0001
+  WKey0002
 ```
-#### Rule 13: Each user must have an `orgUnitName` attribute that corresponds to the displayName of the organizational unit they are assigned to
+
+---
+
+### Rule 13: Organizational Unit Name Inheritance
+**Rule**: User's `orgUnitName` matches referenced organizational unit's `displayName`
+
+**Test Command:**
 ```powershell
-$orgUnit2.Attributes["displayName"]
-$person1.Attributes["orgUnitName"]
+Write-Host "IT Department display name: $($orgUnit2.displayName)"
+Write-Host "John Smith's org unit name: $($person1.orgUnitName)"
 ```
 
-Expected result
+**Expected Result:**
 ```
-IT
-IT
+IT Department display name: IT
+John Smith's org unit name: IT
 ```
-#### Rule 14: All people who supervise other staff members need to have their `directReports` attribute populated with the people who report to them
+
+---
+
+### Rule 14: Direct Reports Population
+**Rule**: Managers' `directReports` attribute automatically populated with subordinates
+
+**Test Command:**
 ```powershell
-foreach($report in $person1.Attributes["directReports"]) {$report.Attributes["accountName"]}
+Write-Host "John Smith's direct reports:"
+foreach($report in $person1.directReports) {
+    Write-Host "  $($report.accountName) ($($report.firstName) $($report.sn))"
+}
 ```
 
-Expected result
+**Expected Result:**
 ```
-Will0001
-WKey0002
-Stew0001
+John Smith's direct reports:
+  Will0001 (William Keys)
+  WKey0002 (William John Keys)
+  Stew0001 (Stewart)
 ```
 
-Previous step: [[Setting up the lab environment]]
+## Summary
+This comprehensive test suite demonstrates ACMA's capabilities in:
+- **Automated provisioning**: Account and email generation with conflict resolution
+- **System integration**: File system operations through exit events
+- **Data inheritance**: Cross-object attribute sharing and shadow object management
+- **Referential integrity**: Automatic back-link population and organizational hierarchy
+
+**Previous step**: [Setting up the lab environment](Setting up the lab environment)
 
