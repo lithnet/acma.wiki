@@ -1,4 +1,4 @@
-﻿# Attribute Delete Constructor
+# Attribute Delete Constructor
 The Attribute Delete Constructor provides comprehensive attribute value removal functionality within the ACMA framework. This constructor offers the simplest and most direct approach to clearing all values from specified attributes, making it essential for data cleanup, status resets, and conditional attribute clearing operations.
 
 ## Purpose and Capabilities
@@ -38,7 +38,7 @@ The Attribute Delete Constructor enables:
 
 ### Complete vs. Selective Deletion
 - **Attribute Delete Constructor**: Removes ALL values from an attribute
-- **Selective deletion**: Use [Declarative Value Constructor](Declarative value constructor) with delete operation
+- **Selective deletion**: Use [Declarative value constructor.md](Declarative%20value%20constructor.md) with delete operation
 - **Use case guidance**: Choose based on whether you need complete clearing or specific value removal
 
 ### When to Use Each Approach

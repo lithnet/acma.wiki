@@ -1,5 +1,5 @@
-﻿# Shadow Objects
-[[Shadow objects]] are a special object type within ACMA. While presented to MIM as an ordinary object class, they are in fact objects that are tightly coupled to, and inherit from another object.
+# Shadow Objects
+[Shadow objects](Shadow%20objects.md) are a special object type within ACMA. While presented to MIM as an ordinary object class, they are in fact objects that are tightly coupled to, and inherit from another object.
 
 ## Built-in Shadow Attributes
 There are special attributes that are used in the control and creation of a shadow object:

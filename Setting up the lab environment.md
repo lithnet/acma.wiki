@@ -1,4 +1,4 @@
-﻿# Setting up the Lab Environment
+# Setting up the Lab Environment
 This guide provides step-by-step instructions for creating and configuring the ACMA demonstration environment. Follow these steps to establish a fully functional lab with sample data.
 
 ## Step 1: Database Creation and Schema Configuration
@@ -239,5 +239,5 @@ After running the setup scripts, verify the configuration:
 
 ## Next Steps
 
-- **Business rule evaluation**: [Evaluating the business rules](Evaluating the business rules)
-- **Previous step**: [Lab environment definition](Lab environment definition)
+- **Business rule evaluation**: [Evaluating the business rules.md](Evaluating%20the%20business%20rules.md)
+- **Previous step**: [Lab environment definition.md](Lab%20environment%20definition.md)

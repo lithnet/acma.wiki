@@ -1,4 +1,4 @@
-﻿# Constants
+# Constants
 ACMA is designed to support using the same configuration file across development, QA and production environments. However, each environment likely has settings that differ between these environments. Constants are stored in the database, meaning they can be used to store environment-specific settings, and can be referenced from the configuration file.
 
 ## What are Constants?
@@ -34,7 +34,7 @@ The config file can simply contain a value declaration of `%homeFolderPrefix%\{a
 
 ## Important Notes
 - Constant names must be unique
-- Cannot be the same name as any [[built-in variables]] or [[sequences]]
+- Cannot be the same name as any [Built-in variables](Built-in%20variables.md) or [Sequences](Sequences.md)
 - Constants are stored in the database, not the configuration file
 - Values can be modified without changing the configuration file
 - Perfect for environment-specific settings that need to remain consistent across deployments

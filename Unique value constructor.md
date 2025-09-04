@@ -1,5 +1,5 @@
-﻿# Unique Value Constructor
-The unique value constructor is similar to the [declarative value constructor](Declarative value constructor) in that it provides the capability to declare attribute values, but also provides a mechanism to ensure they are unique across the ACMA database.
+# Unique Value Constructor
+The unique value constructor is similar to the [Declarative value constructor.md](Declarative%20value%20constructor.md) in that it provides the capability to declare attribute values, but also provides a mechanism to ensure they are unique across the ACMA database.
 
 The constructor allows the user to define 'friendly' declarations that will be used to try and generate a unique value, before falling back to a value that includes a number that will be used to force uniqueness.
 
@@ -23,7 +23,7 @@ The attribute that the constructor will modify the value on.
 This constructor always replaces the existing values on the attribute with the declared values.
 
 ### Ordered List of Declarations to Try
-The constructor provides an opportunity to try a series of declarations to try and make the value unique using standard [ACMA declarative language](ACMA declarative language) syntax. A common example might be to try and build an email address using the middle name if the first name and surname combination is already taken. This parameter is optional.
+The constructor provides an opportunity to try a series of declarations to try and make the value unique using standard [ACMA declarative language.md](ACMA%20declarative%20language.md) syntax. A common example might be to try and build an email address using the middle name if the first name and surname combination is already taken. This parameter is optional.
 
 ```
 {firstName}.{surname}@domain.com
@@ -57,7 +57,7 @@ The `%n%` declaration is useful when you always want a number added to the value
 This example (provided the two transforms indicated exist) will create a username with the first letter of the firstname, the first 3 letters of the surname, and a number. The number will start from '1' for the first user, and get incremented each time a username with the same prefix is generated.
 
 ### Declarations
-While elements of the declarations can contain [transforms](Transforms), you can optionally specify a transform chain to apply to the expanded declaration before it is added to the attribute.
+While elements of the declarations can contain [Transforms.md](Transforms.md), you can optionally specify a transform chain to apply to the expanded declaration before it is added to the attribute.
 
 ### Uniqueness Attributes
 The UVC requires you to specify what attributes should be searched when testing to see if the generated value is unique. The generated attribute must be unique across all the specified attributes. It is important to note that the uniqueness is validated against all objects in the database. You cannot limit the scope of the search to a specific object class.

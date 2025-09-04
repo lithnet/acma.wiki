@@ -1,6 +1,6 @@
 ﻿# New-AcmaQueryGroup 
 ## Description
-Creates a new group of query objects that search for objects in the database. This cmdlet generates a DBQueryObject that can be used with the [[Get-AcmaObjects]] cmdlet
+Creates a new group of query objects that search for objects in the database. This cmdlet generates a DBQueryObject that can be used with the [Get-AcmaObjects](Get-AcmaObjects.md) cmdlet
 ## Syntax
 ```
 ## Syntax
@@ -69,7 +69,7 @@ The type of operator to use on the contained query objects.
 | None | None of the contained queries must be satisfied for a match to be found |
 | One | Only one of the contained queries must be successful for a match to be found |
 ### QueryObjects 
-An array of query objects that were created with the [[New-AcmaQuery]], [[New-AcmaPresenceQuery]], or [[New-AcmaQueryGroup]] cmdlets
+An array of query objects that were created with the [New-AcmaQuery](New-AcmaQuery.md), [New-AcmaPresenceQuery](New-AcmaPresenceQuery.md), or [New-AcmaQueryGroup](New-AcmaQueryGroup.md) cmdlets
 ## Return type
 The cmdlet returns an AcmaDBQueryObject
 ## Examples

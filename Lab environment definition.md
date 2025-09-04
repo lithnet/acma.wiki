@@ -1,11 +1,11 @@
-﻿# Lab Environment Definition
+# Lab Environment Definition
 This demonstration environment allows you to setup a database and basic set of rules that can be used to experiment with ACMA functionality. The demonstration does not require any MAs to be set up in the synchronization service to function, although nothing prevents you from doing so.
-The lab will demonstrate how to configure a database, schema, and create objects using [PowerShell](PowerShell).
+The lab will demonstrate how to configure a database, schema, and create objects using [PowerShell.md](PowerShell.md).
 
 ## Prerequisites
 
 - Sysadmin rights on an SQL server to create the demo database
-- The [ACMA Editor](Installation) component must be installed, and its associated prerequisites
+- The [ACMA Editor](Installation.md) component must be installed, and its associated prerequisites
 - Copy the [demo ACMA configuration file](resources/demo ACMA configuration file) to C:\AcmaDemo
 
 ## Lab environment description
@@ -38,18 +38,18 @@ The [acma-demo.acmax](resources/acma-demo.acmax) comes pre-configured with these
 Where F = first letter of first name, NNN/NNNN = first 3-4 letters of surname, and xxxx = unique number for conflict resolution.
 
 ### Object classes
-The lab environment will define three [object classes](Object classes). 
+The lab environment will define three [Object classes.md](Object%20classes.md). 
 
 - A `person` object class
 - An `orgUnit` object class
-- An `adminAccount` object class, which is a [shadow object](Shadow objects) class that inherits from person
+- An `adminAccount` object class, which is a [shadow object](Shadow%20objects.md) class that inherits from person
 
 ### Attribute bindings
-Along with the standard [attribute bindings](Attribute bindings) that you may find on a person object (`firstName`, `sn`, etc), to demonstrate the inheritance functionality in ACMA, we will inherit the `displayName` of the referenced `orgUnit` assigned to the person, and present that on the person as `orgUnitName`.
-We will also create a [reference back-link](Reference back-linking), so that the `directReports` attribute on a person, is populated by all the people that have a reference to that person as their `manager`.
+Along with the standard [Attribute bindings.md](Attribute%20bindings.md) that you may find on a person object (`firstName`, `sn`, etc), to demonstrate the inheritance functionality in ACMA, we will inherit the `displayName` of the referenced `orgUnit` assigned to the person, and present that on the person as `orgUnitName`.
+We will also create a [reference back-link](Reference%20back-linking.md), so that the `directReports` attribute on a person, is populated by all the people that have a reference to that person as their `manager`.
 The `adminAccount` shadow object will also automatically inherit the `employeeNumber` and name-related attributes directly from the parent person object.
 ### Constants
-The lab setup creates two [constants](Constants)
+The lab setup creates two [Constants.md](Constants.md)
 
 | Constant | Description |
 | --- | --- |
@@ -57,11 +57,11 @@ The lab setup creates two [constants](Constants)
 | mailSuffix | The domain-part suffix of the email address that will be generated for each person |
 
 ### Sequences
-The lab setup creates one [sequence](Sequences) in the database.
+The lab setup creates one [sequence](Sequences.md) in the database.
 
 | Sequence | Description |
 | --- | --- |
 | unixUid | This is an incrementing value starting at 20,000 which gives each user a unique unix UID number |
 
-Next step: [Setting up the lab environment](Setting up the lab environment)
+Next step: [Setting up the lab environment.md](Setting%20up%20the%20lab%20environment.md)
 

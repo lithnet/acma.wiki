@@ -1,5 +1,5 @@
-﻿# Reference back-linking
-ACMA provides the ability to provide automatic back-linking between two [object classes](Object classes) and a reference value.
+# Reference back-linking
+ACMA provides the ability to provide automatic back-linking between two [Object classes.md](Object%20classes.md) and a reference value.
 
 If object A references object B on the attribute objectAInstance, ACMA can automatically populate a reference to object A on object B's objectBInstance attribute.
 

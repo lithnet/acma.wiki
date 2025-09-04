@@ -50,7 +50,7 @@ There are certain built-in [Attributes](Attributes.md) in ACMA that cannot be mo
 | `objectId` | The unique ID assigned to an object |
 | `deleted` | Stores the time, in .NET ticks that an object was deleted. If an object is deleted this value is non-zero. This only applies to objects that have classes marked as undeletable |
 | `shadowParent` | The parent object of a [shadow object](Shadow%20objects.md) |
-| `shadowLink` | The name of the link object that defines a [shadow object](Shadow objects) relationship |
+| `shadowLink` | The name of the link object that defines a [shadow object](Shadow%20objects) relationship |
 | `objectClass` | The name of the class of the object |
 
 

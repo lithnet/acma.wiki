@@ -1,4 +1,4 @@
-﻿# Defining Business Rules
+# Defining Business Rules
 The power of ACMA comes with its ability to modify or create information in response to changes in incoming data. The ACMA editor is the tool used to configure the application with your business rules.
 
 The ACMA editor stores business rules in a configuration file. This allows very easy lifecycle management of your configuration through a DEV→QA→PROD cycle.
@@ -21,10 +21,10 @@ The following pages detail the types of configuration objects within ACMA, and h
 
 ### Configuration File Components
 
-- **[[Transforms]]**
-- **[[Pre-Operation Events]]**
-- **[[Class Constructors]]**
-  - [[Attribute Constructors]]
-  - [[Rules]]
-  - [[Exit events]]
+- **[Transforms](Transforms.md)**
+- **[Pre-operation events](Pre-operation%20events.md)**
+- **[Class constructors](Class%20constructors.md)**
+  - [Attribute constructors](Attribute%20constructors.md)
+  - [Rules](Rules.md)
+  - [Exit events](Exit%20events.md)
 

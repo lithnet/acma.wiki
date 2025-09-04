@@ -1,4 +1,4 @@
-﻿# Extension Exit Events
+# Extension Exit Events
 Extension Exit Events provide a powerful extensibility mechanism that allows you to integrate custom .NET code directly into ACMA's object processing pipeline. These events enable sophisticated custom business logic, external system integration, and specialized processing that goes beyond ACMA's built-in capabilities.
 
 ## Purpose and Capabilities
@@ -13,7 +13,7 @@ Extension Exit Events enable:
 ## Technical Implementation
 
 ### Interface Requirements
-All extension events must implement the [IAcmaExternalEventExtensible](IAcmaExternalEventExtensible) interface:
+All extension events must implement the [IAcmaExternalEventExtensible.md](IAcmaExternalEventExtensible.md) interface:
 
 ```csharp
 public interface IAcmaExternalEventExtensible

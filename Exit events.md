@@ -1,4 +1,4 @@
-﻿# Exit Events
+# Exit Events
 Exit events are a powerful feature that allows you to perform actions external to the object being exported. They enable ACMA to trigger additional processing, notifications, and integrations after an object export completes.
 
 ## When Exit Events Execute
@@ -12,11 +12,11 @@ Exit events are evaluated and executed after an export operation has completed f
 ## Exit Event Types
 
 ### Internal Exit Events
-[Internal exit events](Internal exit events) send events to other objects within the ACMA database.
+[Internal exit events.md](Internal%20exit%20events.md) send events to other objects within the ACMA database.
 
 **Key Features:**
 - **Target selection**: Send events to referenced objects or objects found via database queries
-- **Event processing**: Receiving objects process events through [event rules](Event rule)
+- **Event processing**: Receiving objects process events through [Event rule.mds](Event%20rule.md)
 - **Cascading operations**: Enable complex workflows across multiple objects
 
 **Use Cases:**
@@ -25,7 +25,7 @@ Exit events are evaluated and executed after an export operation has completed f
 - Triggering department-wide updates when organizational changes occur
 
 ### Command Exit Events
-[Command exit events](Command exit events) execute external processes when events are raised.
+[Command exit events.md](Command%20exit%20events.md) execute external processes when events are raised.
 
 **Key Features:**
 - **Process execution**: Launch external applications, scripts, or commands
@@ -38,7 +38,7 @@ Exit events are evaluated and executed after an export operation has completed f
 - Updating external databases or systems
 
 ### Extension Exit Events
-[Extension exit events](Extension exit events) execute custom C# code when events are raised.
+[Extension exit events.md](Extension%20exit%20events.md) execute custom C# code when events are raised.
 
 **Key Features:**
 - **Custom logic**: Implement complex business logic in C#

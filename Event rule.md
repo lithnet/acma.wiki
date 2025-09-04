@@ -1,5 +1,5 @@
-﻿# Event Rule
-Event Rules provide a mechanism for detecting and responding to user-created [[exit events]] and [[pre-operation events]] within ACMA's processing pipeline. These rules enable event-driven automation and conditional processing based on specific events raised during object lifecycle management.
+# Event Rule
+Event Rules provide a mechanism for detecting and responding to user-created [Exit events](Exit%20events.md) and [Pre-operation events](Pre-operation%20events.md) within ACMA's processing pipeline. These rules enable event-driven automation and conditional processing based on specific events raised during object lifecycle management.
 
 ## Purpose and Capabilities
 Event Rules enable:
@@ -19,8 +19,8 @@ Events in ACMA consist of fundamental components:
 
 ### Event Types
 Event Rules can respond to different categories of events:
-- **[[Exit events]]**: Events raised during object processing
-- **[[Pre-operation events]]**: Events raised before synchronization operations
+- **[Exit events](Exit%20events.md)**: Events raised during object processing
+- **[Pre-operation events](Pre-operation%20events.md)**: Events raised before synchronization operations
 
 ### PowerShell Integration
 ```powershell
