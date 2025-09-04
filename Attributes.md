@@ -1,4 +1,4 @@
-﻿# Attributes
+# Attributes
 
 ## Data Types
 Attributes in ACMA share similar data type structures to the MIM metaverse. The following attribute types are supported:
@@ -43,14 +43,14 @@ As a general guideline, if the attribute is not being searched on, or the search
 The topic of database performance and tuning is a complex one. As each environment is different, there are no hard and fast rules about what should or should not be done. Your local DBA can provide profiling and tuning advice specific to your environment.
 
 ## Built-in attributes
-There are certain built-in [[attributes]] in ACMA that cannot be modified, but can be read and used in [[rules]] and value declarations:
+There are certain built-in [Attributes](Attributes.md) in ACMA that cannot be modified, but can be read and used in [Rules](Rules.md) and value declarations:
 
 | Attribute name | Description |
 |----------------|-------------|
 | `objectId` | The unique ID assigned to an object |
-| `deleted` | Stores the time, in .NET ticks that an object was deleted. If an object is deleted this value is non-zero. This only applies to objects that have classes marked as [[undeletable]] |
-| `shadowParent` | The parent object of a [[shadow object]] |
-| `shadowLink` | The name of the link object that defines a [[shadow object]] relationship |
+| `deleted` | Stores the time, in .NET ticks that an object was deleted. If an object is deleted this value is non-zero. This only applies to objects that have classes marked as undeletable |
+| `shadowParent` | The parent object of a [shadow object](Shadow objects.md) |
+| `shadowLink` | The name of the link object that defines a [shadow object](Shadow objects.md) relationship |
 | `objectClass` | The name of the class of the object |
 
 
