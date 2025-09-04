@@ -21,10 +21,10 @@ The following pages detail the types of configuration objects within ACMA, and h
 
 ### Configuration File Components
 
-- **[Transforms](Transforms.md)**
-- **[Pre-operation events](Pre-operation%20events.md)**
-- **[Class constructors](Class%20constructors.md)**
-  - [Attribute constructors](Attribute%20constructors.md)
-  - [Rules](Rules.md)
-  - [Exit events](Exit%20events.md)
+- **[[Transforms]]**
+- **[[Pre-operation events]]**
+- **[[Class constructors]]**
+  - [[Attribute constructors]]
+  - [[Rules]]
+  - [[Exit events]]
 

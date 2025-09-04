@@ -1,4 +1,4 @@
-﻿# Ne```powershell
+# Ne```powershell
 New-AcmaPresenceQuery -Attribute <string> -Operator <AcmaPresenceOperator>
 ```
 
@@ -34,7 +34,7 @@ $query = New-AcmaPresenceQuery -Attribute "mail" -Operator IsNotPresent
 $objects = Get-AcmaObjects $query
 ```uery 
 ## Description
-Creates a new query that searches for the presence or absence of an attribute value. This cmdlet generates a DBQueryObject that can be used with the [Get-AcmaObjects](Get-AcmaObjects.md) cmdlet
+Creates a new query that searches for the presence or absence of an attribute value. This cmdlet generates a DBQueryObject that can be used with the [[Get-AcmaObjects]] cmdlet
 ## Syntax
 ```
 New-AcmaPresenceQuery -AttributeName<string> -Operator <IsPresent | NotPresent>

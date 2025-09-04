@@ -239,5 +239,5 @@ After running the setup scripts, verify the configuration:
 
 ## Next Steps
 
-- **Business rule evaluation**: [Evaluating the business rules.md](Evaluating%20the%20business%20rules.md)
-- **Previous step**: [Lab environment definition.md](Lab%20environment%20definition.md)
+- **Business rule evaluation**: [[Evaluating the business rules]]
+- **Previous step**: [[Lab environment definition]]

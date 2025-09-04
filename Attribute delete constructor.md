@@ -38,7 +38,7 @@ The Attribute Delete Constructor enables:
 
 ### Complete vs. Selective Deletion
 - **Attribute Delete Constructor**: Removes ALL values from an attribute
-- **Selective deletion**: Use [Declarative value constructor.md](Declarative%20value%20constructor.md) with delete operation
+- **Selective deletion**: Use [[Declarative value constructor]] with delete operation
 - **Use case guidance**: Choose based on whether you need complete clearing or specific value removal
 
 ### When to Use Each Approach

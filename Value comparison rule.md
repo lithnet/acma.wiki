@@ -20,7 +20,7 @@ When the target is a multivalued attribute, the group operator is used to determ
 | **One** | True if exactly one value matches |
 
 ### Value Declaration and Transforms
-The value to use in the comparison. This can be any valid [ACMA declarative language.md](ACMA%20declarative%20language.md) expression. The value declaration provided will first be expanded, and then transformed, before being compared to the value on the object.
+The value to use in the comparison. This can be any valid [[ACMA declarative language]] expression. The value declaration provided will first be expanded, and then transformed, before being compared to the value on the object.
 
 The transform chain is applied to the expanded value before comparison and can be used for data normalization, formatting, or case conversion.
 

@@ -1,6 +1,6 @@
 # Transforms
 
-Transforms are data manipulation components within ACMA that take a source value and modify it to produce a new value. They are essential building blocks in the [ACMA declarative language.md](ACMA%20declarative%20language.md) that enable you to process, format, validate, and manipulate data as it flows through your identity management workflows.
+Transforms are data manipulation components within ACMA that take a source value and modify it to produce a new value. They are essential building blocks in the [[ACMA declarative language]] that enable you to process, format, validate, and manipulate data as it flows through your identity management workflows.
 
 ## What Are Transforms?
 A transform is a function that accepts an input value, applies an operation or logic to it, and returns a modified result. Transforms can:

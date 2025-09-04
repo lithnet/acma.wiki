@@ -3,7 +3,7 @@ The reference lookup constructor (RLC) allows you to find objects in a database 
 
 ## Parameters
 ### Constructor ID
-All constructors must have a ID that is unique across the configuration set. This includes across different [Class constructors.md](Class%20constructors.md). Any string value can be used using the characters A-Z, 0-9, and -.
+All constructors must have a ID that is unique across the configuration set. This includes across different [[Class constructors]]. Any string value can be used using the characters A-Z, 0-9, and -.
 
 ### Disable constructor
 This setting allows you to temporarily disable the constructor. Disabled constructors' execution conditions are never evaluated and the constructor never runs.
@@ -28,5 +28,5 @@ You can configure how you want the constructor to handle a situation where multi
 | **Error** | Throws an error and aborts the current export operation | Available | Available | Strict validation, data quality enforcement |
 
 ### Lookup query
-The lookup query node allows you to define the search criteria. It is a standard [Database query.md](Database%20query.md) that can search multiple [Attributes.md](Attributes.md) across the various [Object classes.md](Object%20classes.md). As with all database queries, attributes that are inherited on a particular object class cannot participate in a search, as they do not exist on the inheriting object within the database.
+The lookup query node allows you to define the search criteria. It is a standard [[Database query]] that can search multiple [[Attributes]] across the various [[Object classes]]. As with all database queries, attributes that are inherited on a particular object class cannot participate in a search, as they do not exist on the inheriting object within the database.
 

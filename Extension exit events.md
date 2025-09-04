@@ -13,7 +13,7 @@ Extension Exit Events enable:
 ## Technical Implementation
 
 ### Interface Requirements
-All extension events must implement the [IAcmaExternalEventExtensible.md](IAcmaExternalEventExtensible.md) interface:
+All extension events must implement the [[IAcmaExternalEventExtensible]] interface:
 
 ```csharp
 public interface IAcmaExternalEventExtensible

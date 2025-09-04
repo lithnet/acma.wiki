@@ -16,10 +16,10 @@ If an object class is marked as **undeletable**, then when MIM sends a delete op
 - **Recoverable**: Objects can be reactivated under certain conditions
 
 ### Undelete Process:
-If MIM sends an object add operation, and that object meets the undelete criteria specified in the [class constructor](Class%20constructors.md), rather than creating a new object, ACMA will re-activate the deleted object, keeping all its existing attribute values intact.
+If MIM sends an object add operation, and that object meets the undelete criteria specified in the [[class constructor|Class constructors]], rather than creating a new object, ACMA will re-activate the deleted object, keeping all its existing attribute values intact.
 
 ## Shadow Object Classes
-[Shadow objects](Shadow%20objects.md) are objects that are created within ACMA, by deriving them from an existing object (the shadow parent). Shadow objects are created based on the value of a provisioning control attribute on the parent, and deleted either by the provisioning control attribute, or when the shadow parent is deleted. Shadow objects are presented to MIM in the same way as any other object.
+[[Shadow objects]] are objects that are created within ACMA, by deriving them from an existing object (the shadow parent). Shadow objects are created based on the value of a provisioning control attribute on the parent, and deleted either by the provisioning control attribute, or when the shadow parent is deleted. Shadow objects are presented to MIM in the same way as any other object.
 
 ### Key Characteristics:
 - **Automatically managed**: Created and deleted based on parent object attributes

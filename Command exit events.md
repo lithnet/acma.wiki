@@ -1,7 +1,7 @@
 # Command Exit Events
 Command exit events provide a way for a class constructor to call an external program in response to specified conditions being met. Any command line application can be executed.
 
-As with all events, the [execution conditions](Rules.md) must be met for the event to be raised.
+As with all events, the [[execution conditions|Rules]] must be met for the event to be raised.
 
 ## Parameters
 
@@ -15,7 +15,7 @@ Events can be disabled to prevent them from being raised and executed.
 Specify the path and executable file to run.
 
 ### Arguments
-The command-line arguments to pass the executable. Please note that as this uses [ACMA declarative language.md](ACMA%20declarative%20language.md), certain characters must be escaped to be passed to the command line.
+The command-line arguments to pass the executable. Please note that as this uses [[ACMA declarative language]], certain characters must be escaped to be passed to the command line.
 
 ### Execute Event Asynchronously
 The external command can either be run synchronously or asynchronously. In synchronous mode, ACMA will wait for the process to exit before moving onto the next export object. In asynchronous mode, ACMA will run external commands on a separate thread, and continue to process export objects. ACMA will wait until all operations have completed before signaling to the FIM sync engine that the export has completed.

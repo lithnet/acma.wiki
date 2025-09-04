@@ -15,7 +15,7 @@ ACMA provides the ability to define these sequences directly in the editor.
 | **Cycle** | Indicates if the sequence should start again from the minimum value whenever the maximum value is reached |
 
 ## Using sequences
-Sequences are used in [ACMA declarative language](ACMA%20declarative%20language.md) using the `%sequenceName%` notation.
+Sequences are used in [[ACMA declarative language]] using the `%sequenceName%` notation.
 
 **Examples:**
 - `%unixUid%` - Gets the next value from the unixUid sequence
@@ -56,5 +56,5 @@ Cycle: Yes
 
 ## Important Notes
 - Sequence names must be unique
-- Cannot be the same name as any [Built-in variables](Built-in%20variables.md) or [Constants](Constants.md)
+- Cannot be the same name as any [[Built-in variables]] or [[Constants]]
 

@@ -7,10 +7,10 @@ Database queries are utilized in several key areas:
 
 | Component | Purpose | Use Case Examples |
 |-----------|---------|-------------------|
-| [Reference lookup constructor](Reference%20lookup%20constructor.md) | Retrieve attribute values from related objects | Get manager's department, lookup organizational details |
-| [Exit events](Exit%20events.md) | Find target objects for event notifications | Send events to all users in a department |
-| [Class constructors](Class%20constructors.md) (Undelete Parameters) | Locate existing deleted objects for restoration | Find previously deleted user accounts |
-| [Pre-operation events](Pre-operation%20events.md) | Identify objects for pre-processing logic | Validate references before operations |
+| [[Reference lookup constructor]] | Retrieve attribute values from related objects | Get manager's department, lookup organizational details |
+| [[Exit events]] | Find target objects for event notifications | Send events to all users in a department |
+| [[Class constructors]] (Undelete Parameters) | Locate existing deleted objects for restoration | Find previously deleted user accounts |
+| [[Pre-operation events]] | Identify objects for pre-processing logic | Validate references before operations |
 
 ## Query Structure and Logic
 
@@ -54,7 +54,7 @@ Value queries define specific comparison operations on object attributes, execut
 |-----------|-------------|----------|
 | **Search Attribute** | Target attribute for comparison | `firstName`, `department`, `employeeNumber` |
 | **Operator** | Comparison type (see operators below) | `Equals`, `Contains`, `Is greater than` |
-| **Value** | [ACMA declarative language](ACMA%20declarative%20language.md) expression | `{firstName}`, `"IT"`, `{constant:minAge}` |
+| **Value** | [[ACMA declarative language]] expression | `{firstName}`, `"IT"`, `{constant:minAge}` |
 | **Transforms** | Data transformations applied to value | `ToUpper`, `Trim`, `Left:3` |
 
 ### Supported Operators by Data Type
@@ -120,7 +120,7 @@ Proper indexing is crucial for query performance:
 - **Write performance**: Excessive indexing slows database writes
 - **Balance**: Strategic indexing based on query patterns
 
-**Recommendation**: Review the [Attributes](Attributes.md) indexing section for detailed indexing guidance.
+**Recommendation**: Review the [[Attributes]] indexing section for detailed indexing guidance.
 
 ### Query Design Best Practices
 

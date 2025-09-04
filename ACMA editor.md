@@ -8,21 +8,21 @@ While the editor can be installed on any 64-bit machine, in order to use the ACM
 The editor provides an interface to work with the following items:
 
 ### Database Schema Management
-- **[Object classes](Object%20classes.md)**
-  - [Shadow objects](Shadow%20objects.md)
-- **[Attributes](Attributes.md)**
-- **[Attribute bindings](Attribute%20bindings.md)**
-  - [Reference back-linking](Reference%20back-linking.md)
-- **[Sequences](Sequences.md)**
-- **[Constants](Constants.md)**
+- **[[Object classes]]**
+  - [[Shadow objects]]
+- **[[Attributes]]**
+- **[[Attribute bindings]]**
+  - [[Reference back-linking]]
+- **[[Sequences]]**
+- **[[Constants]]**
 
 ### Configuration File Management
-- **[Transforms](Transforms.md)**
-- **[Pre-operation events](Pre-operation%20events.md)**
-- **[Class constructors](Class%20constructors.md)**
-  - [Attribute constructors](Attribute%20constructors.md)
-  - [Rules](Rules.md)
-  - [Exit events](Exit%20events.md)
+- **[[Transforms]]**
+- **[[Pre-operation events]]**
+- **[[Class constructors]]**
+  - [[Attribute constructors]]
+  - [[Rules]]
+  - [[Exit events]]
 
 ### Testing & Validation
 - **Unit Tests**

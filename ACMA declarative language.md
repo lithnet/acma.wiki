@@ -1,8 +1,8 @@
 # ACMA Declarative Language (ACMA DL)
-ACMA uses a declarative language syntax that allows values to be derived from existing [Attributes](Attributes.md), [Constants](Constants.md), and [Built-in variables](Built-in%20variables.md).
+ACMA uses a declarative language syntax that allows values to be derived from existing [[Attributes]], [[Constants]], and [[Built-in variables]].
 
 ## Declaring attributes
-[Attributes](Attributes.md) can be declared using braces (curly brackets). **Simple declarations**, as shown below can be used for any attribute type, including multi-valued attributes:
+[[Attributes]] can be declared using braces (curly brackets). **Simple declarations**, as shown below can be used for any attribute type, including multi-valued attributes:
 - `{accountName}`
 - `{locations}`
 
@@ -30,12 +30,12 @@ To avoid having to have multiple constructors with different declarations, squar
 This will expand to *Bob.Smith@test.com* if no middle name is present, and *Bob.John.Smith@test.com* if the middle name is present.
 
 ## Built-in variables, constants, and sequences
-[Built-in variables](Built-in%20variables.md), [Constants](Constants.md) and [Sequences](Sequences.md) are all accessed using the `%` declaration. As these are all single valued, they can be used in complex declarations:
+[[Built-in variables]], [[Constants]] and [[Sequences]] are all accessed using the `%` declaration. As these are all single valued, they can be used in complex declarations:
 - `%utcdate%`
 - `%unixUid%`
 
 ## Transforms
-[Transforms](Transforms.md) can be inserted into declarations to modify any attribute or variable according to the rules of the transform. Transforms can also be chained together. Note that it is possible to use a multi-valued attribute in a complex declaration if a multi-valued to single valued transform is used:
+[[Transforms]] can be inserted into declarations to modify any attribute or variable according to the rules of the transform. Transforms can also be chained together. Note that it is possible to use a multi-valued attribute in a complex declaration if a multi-valued to single valued transform is used:
 - `{accountName>>ToLowerCase}`
 - `Melbourne-{officeLocations>>GetFirstValue}`
 - `%utcdate>>Add6Months%`
@@ -43,7 +43,7 @@ This will expand to *Bob.Smith@test.com* if no middle name is present, and *Bob.
 - `{surname>>GetFirstCharacter>>ToLower}`
 
 ## Type Coercion
-ACMA provides an intelligent and automatic type conversion system. When a mismatched data type is found, ACMA will attempt to coerce the value into the target data type using the [type coercion model](Type%20coercion%20model.md).
+ACMA provides an intelligent and automatic type conversion system. When a mismatched data type is found, ACMA will attempt to coerce the value into the target data type using the [[Type coercion model]].
 
 ## Escape characters
 The following characters in ACMA DL are reserved, and need to be escaped with a backslash when used as literals:

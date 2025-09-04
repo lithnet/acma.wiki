@@ -1,5 +1,5 @@
 # Advanced Value Comparison Rule
-An advanced value comparison rule compares the output of two value declarations defined using [ACMA declarative language.md](ACMA%20declarative%20language.md). This type of rule can evaluate complex scenarios involving multiple attributes and transforms.
+An advanced value comparison rule compares the output of two value declarations defined using [[ACMA declarative language]]. This type of rule can evaluate complex scenarios involving multiple attributes and transforms.
 
 As ACMA does not know in advance what the resulting type of the value declarations will be, you must define the comparison type to use in the evaluation. If the value declarations expand to a data type that does not match the value specified in the _compare as_ parameter, an error will be raised and the operation will fail.
 
@@ -8,9 +8,9 @@ As ACMA does not know in advance what the resulting type of the value declaratio
 | Parameter | Description |
 |-----------|-------------|
 | **Group operator** | If the first value parameter is expanded and returns a multivalued response, the group operator is used to determine how to evaluate the rule. The group operator can specify that any, all, none, or one of the first values must match the second value provided in the rule |
-| **First value** | The first value to use in the comparison. This can be any valid [ACMA declarative language.md](ACMA%20declarative%20language.md) string |
+| **First value** | The first value to use in the comparison. This can be any valid [[ACMA declarative language]] string |
 | **Operator** | The type of comparison to perform. This is dependent on the _compare as_ parameter |
-| **Second value** | The second value to use in the comparison. This can be any valid [ACMA declarative language.md](ACMA%20declarative%20language.md) string |
+| **Second value** | The second value to use in the comparison. This can be any valid [[ACMA declarative language]] string |
 | **Transforms** | The transform chain to apply to the expanded value from the _value_ parameters |
 | **Compare as** | Specifies the type of data that will be compared |
 

@@ -34,7 +34,7 @@ The config file can simply contain a value declaration of `%homeFolderPrefix%\{a
 
 ## Important Notes
 - Constant names must be unique
-- Cannot be the same name as any [Built-in variables](Built-in%20variables.md) or [Sequences](Sequences.md)
+- Cannot be the same name as any [[Built-in variables]] or [[Sequences]]
 - Constants are stored in the database, not the configuration file
 - Values can be modified without changing the configuration file
 - Perfect for environment-specific settings that need to remain consistent across deployments

@@ -1,5 +1,5 @@
 # Evaluating the Business Rules
-After completing the [lab setup process](Setting%20up%20the%20lab%20environment.md), you can perform the following validation tests to ensure all business rules are functioning correctly. These tests demonstrate ACMA's automation capabilities across different scenarios.
+After completing the [[lab setup process|Setting up the lab environment]], you can perform the following validation tests to ensure all business rules are functioning correctly. These tests demonstrate ACMA's automation capabilities across different scenarios.
 
 ## Prerequisites
 - Complete lab environment setup
@@ -284,5 +284,5 @@ This comprehensive test suite demonstrates ACMA's capabilities in:
 - **Data inheritance**: Cross-object attribute sharing and shadow object management
 - **Referential integrity**: Automatic back-link population and organizational hierarchy
 
-**Previous step**: [Setting up the lab environment.md](Setting%20up%20the%20lab%20environment.md)
+**Previous step**: [[Setting up the lab environment]]
 

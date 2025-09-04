@@ -1,5 +1,5 @@
 # Declarative Value Constructor
-The Declarative Value Constructor (DVC) is the most frequently used constructor in ACMA deployments. It provides a powerful, flexible way to build attribute values using the intuitive [ACMA declarative language](ACMA%20declarative%20language.md), enabling complex value generation through simple, readable expressions.
+The Declarative Value Constructor (DVC) is the most frequently used constructor in ACMA deployments. It provides a powerful, flexible way to build attribute values using the intuitive [[ACMA declarative language]], enabling complex value generation through simple, readable expressions.
 
 ## Overview and Capabilities
 The DVC allows you to create dynamic attribute values by combining:
